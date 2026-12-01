@@ -280,8 +280,8 @@ header('Content-Type:text/html; charset=UTF-8');
 
                                    tileSize: 750,
 
-	                                   /*
-	                                   tileSources: [{
+		                                   <?php if (false) { // Legacy manually constructed tile source, retained for reference. ?>
+		                                   tileSources: [{
 
                                        "@context": "<?php echo $jsoncontext ?>",
 
@@ -309,15 +309,15 @@ header('Content-Type:text/html; charset=UTF-8');
 
                                            "width": 512
 
+	                                       }]
+
+	                                       //minLevel: 2
+
 	                                   }]
-	                                   */
+		                                   <?php } ?>
 
-	                                   // OpenSeadragon reads dimensions and tile settings from IIIF info.json.
-	                                   tileSources: <?php echo json_encode($tileSource); ?>
-
-                                       //minLevel: 2
-
-                                   }]
+		                                   // OpenSeadragon reads dimensions and tile settings from IIIF info.json.
+		                                   tileSources: <?php echo json_encode($tileSource); ?>
 
                                });
 
