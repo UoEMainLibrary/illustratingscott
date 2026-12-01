@@ -213,8 +213,10 @@ header('Content-Type:text/html; charset=UTF-8');
 		preg_match('/UoEwal.*/',$imagefilename,$mat);
 		$linkURI = $imagefilename;
 //		echo "<p>$linkURI</p>";
-		$tileSource = str_replace('detail', 'iiif', $linkURI) . '/info.json';
+			$tileSource = str_replace('detail', 'iiif', $linkURI) . '/info.json';
+			$tileSource = preg_replace('#^http://#', 'https://', $tileSource);
 
+               /*
                $iiifmax = str_replace('info.json', 'full/full/0/default.jpg', $tileSource);
 
                list($width, $height) = getimagesize($iiifmax);
@@ -250,6 +252,7 @@ header('Content-Type:text/html; charset=UTF-8');
                $jsontiles = $jobj['tiles'];
 
                $jsonprofile = $jobj['profile'];
+               */
 		?>
 		<div class="full-image">
 
@@ -277,7 +280,8 @@ header('Content-Type:text/html; charset=UTF-8');
 
                                    tileSize: 750,
 
-                                   tileSources: [{
+	                                   /*
+	                                   tileSources: [{
 
                                        "@context": "<?php echo $jsoncontext ?>",
 
@@ -305,7 +309,11 @@ header('Content-Type:text/html; charset=UTF-8');
 
                                            "width": 512
 
-                                       }]
+	                                   }]
+	                                   */
+
+	                                   // OpenSeadragon reads dimensions and tile settings from IIIF info.json.
+	                                   tileSources: <?php echo json_encode($tileSource); ?>
 
                                        //minLevel: 2
 
