@@ -264,7 +264,7 @@ header('Content-Type:text/html; charset=UTF-8');
 
                                    id: "openseadragon",
 
-                                   prefixUrl: "http://illustratingscott.lib.ed.ac.uk/openseadragon/images/",
+                                   prefixUrl: "https://illustratingscott.lib.ed.ac.uk/openseadragon/images/",
 
                                    preserveViewport: true,
 
